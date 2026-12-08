@@ -2,6 +2,7 @@
 using UnityEngine;
 using TMPro;
 
+
 public class HUD : MonoBehaviour
 {
     public TextMeshProUGUI textoVida;
@@ -14,7 +15,6 @@ public class HUD : MonoBehaviour
     public ControlArma arma;
     public GestorJuego gestor;
     public Temporizador temporizador;
-
     void Update()
     {
         textoVida.text = "VIDA: " + vidaJugador.vidaActual;

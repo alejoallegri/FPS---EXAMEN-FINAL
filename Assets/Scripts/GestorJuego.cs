@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class GestorJuego : MonoBehaviour
@@ -8,19 +7,25 @@ public class GestorJuego : MonoBehaviour
     public int puntuacion = 0;
     public int enemigosEliminados = 0;
     public int archivosRecogidos = 0;
+    public int disparosRealizados = 0;
+    public int disparosAcertados = 0;
 
-    public void SumarPuntos(int puntos)
+    public void SumarPuntos(int puntos) { puntuacion += puntos; }
+
+    public void RegistrarDisparo() { disparosRealizados++; }
+
+    public void RegistrarImpacto() { disparosAcertados++; }
+
+    public float ObtenerPrecision()
     {
-        puntuacion += puntos;
+        if (disparosRealizados <= 0) return 0f;
+        return Mathf.Clamp((float)disparosAcertados / disparosRealizados * 100f, 0f, 100f);
     }
 
     public void RecogerArchivo()
     {
-        if (archivosRecogidos >= 4)
-            return;
-
+        if (archivosRecogidos >= 4) return;
         archivosRecogidos++;
-
         Debug.Log("Archivos recogidos: " + archivosRecogidos + "/4");
     }
 
@@ -34,28 +39,31 @@ public class GestorJuego : MonoBehaviour
         {
             EnemigoEliminado();
             SumarPuntos(100);
-
             Destroy(objeto);
-
             Debug.Log("Enemigo eliminado: +100 puntos");
             Debug.Log("Puntuacion actual: " + puntuacion);
         }
     }
 
-    public void EnemigoEliminado()
-    {
-        enemigosEliminados++;
-    }
+    public void EnemigoEliminado() { enemigosEliminados++; }
 
     public void PerderPartida()
     {
-        Debug.Log("PERDISTE");
         Time.timeScale = 0f;
+        ControlMenu menu = FindFirstObjectByType<ControlMenu>();
+        if (menu != null) menu.MostrarDerrota();
+        Debug.Log("PERDISTE");
     }
 
     public void GanarPartida()
     {
+        Time.timeScale = 0f;
+        ControlMenu menu = FindFirstObjectByType<ControlMenu>();
+        if (menu != null) menu.MostrarVictoria();
         Debug.Log("¡ARCHIVO NEGRO COMPLETADO!");
         Debug.Log("Puntuacion final: " + puntuacion);
     }
+
+    public void PausarJuego() { Time.timeScale = 0f; }
+    public void ReanudarJuego() { Time.timeScale = 1f; }
 }
