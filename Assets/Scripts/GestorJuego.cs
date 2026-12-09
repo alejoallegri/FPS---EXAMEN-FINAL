@@ -26,13 +26,28 @@ public class GestorJuego : MonoBehaviour
     public void RecogerArchivo()
     {
         if (archivosRecogidos >= 4) return;
+
         archivosRecogidos++;
+        SumarPuntos(1000);
 
         HUD hud = FindFirstObjectByType<HUD>();
         if (hud != null)
-            hud.MostrarMensaje("¡Archivo recogido!", 2f);
+        {
+            if (archivosRecogidos == 4)
+            {
+                hud.MostrarMensaje(
+                    "¡ARCHIVOS COMPLETOS!\\nVolvé a la terminal y presioná E para entregar los archivos.",
+                    5f
+                );
+            }
+            else
+            {
+                hud.MostrarMensaje("¡Archivo recogido! +1000 puntos", 2f);
+            }
+        }
 
         Debug.Log("Archivos recogidos: " + archivosRecogidos + "/4");
+        Debug.Log("Puntuacion actual: " + puntuacion);
     }
 
     public void ProcesarMuerte(GameObject objeto)

@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class AtaqueEnemigo : MonoBehaviour
@@ -13,7 +14,13 @@ public class AtaqueEnemigo : MonoBehaviour
 
     void Start()
     {
-        vidaJugador = jugador.GetComponent<SistemaVida>();
+        GameObject objetoJugador = GameObject.FindGameObjectWithTag("Player");
+
+        if (objetoJugador != null)
+        {
+            jugador = objetoJugador.transform;
+            vidaJugador = objetoJugador.GetComponent<SistemaVida>();
+        }
     }
 
     void Update()

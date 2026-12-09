@@ -1,18 +1,45 @@
-
 using UnityEngine;
 using UnityEngine.AI;
 
 public class IAEnemigo : MonoBehaviour
 {
     public Transform jugador;
-    public float rangoDeteccion = 15f;
+    public float rangoDeteccion = 40f;
 
     private NavMeshAgent agente;
-    private bool detectado = false;
+    private AtaqueEnemigo ataque;
+
+    private enum EstadoEnemigo
+    {
+        Esperando,
+        Persiguiendo,
+        Atacando
+    }
+
+    private EstadoEnemigo estadoActual = EstadoEnemigo.Esperando;
 
     void Start()
     {
         agente = GetComponent<NavMeshAgent>();
+        ataque = GetComponent<AtaqueEnemigo>();
+
+        if (jugador == null)
+        {
+            GameObject objetoJugador = GameObject.FindGameObjectWithTag("Player");
+
+            if (objetoJugador != null)
+                jugador = objetoJugador.transform;
+        }
+
+        // El ataque se activa únicamente cuando la máquina de estados
+        // cambia al estado Atacando.
+        if (ataque != null)
+            ataque.enabled = false;
+
+        if (agente == null)
+            Debug.LogError("El enemigo no tiene NavMesh Agent", this);
+        else if (!agente.isOnNavMesh)
+            Debug.LogError("El enemigo no está sobre el NavMesh", this);
     }
 
     void Update()
@@ -20,19 +47,70 @@ public class IAEnemigo : MonoBehaviour
         if (jugador == null || agente == null || !agente.isOnNavMesh)
             return;
 
-        if (!detectado)
-        {
-            float distancia = Vector3.Distance(transform.position, jugador.position);
+        float distancia = Vector3.Distance(transform.position, jugador.position);
 
-            if (distancia <= rangoDeteccion)
-            {
-                detectado = true;
-            }
+        switch (estadoActual)
+        {
+            case EstadoEnemigo.Esperando:
+                if (distancia <= rangoDeteccion)
+                    CambiarEstado(EstadoEnemigo.Persiguiendo);
+                break;
+
+            case EstadoEnemigo.Persiguiendo:
+                if (ataque != null && distancia <= ataque.distanciaAtaque)
+                {
+                    CambiarEstado(EstadoEnemigo.Atacando);
+                }
+                else
+                {
+                    agente.isStopped = false;
+                    agente.SetDestination(jugador.position);
+                }
+                break;
+
+            case EstadoEnemigo.Atacando:
+                if (ataque == null || distancia > ataque.distanciaAtaque)
+                {
+                    CambiarEstado(EstadoEnemigo.Persiguiendo);
+                }
+                else
+                {
+                    agente.isStopped = true;
+                }
+                break;
+        }
+    }
+
+    void CambiarEstado(EstadoEnemigo nuevoEstado)
+    {
+        if (estadoActual == nuevoEstado)
+            return;
+
+        estadoActual = nuevoEstado;
+
+        switch (estadoActual)
+        {
+            case EstadoEnemigo.Esperando:
+                agente.isStopped = true;
+                if (ataque != null)
+                    ataque.enabled = false;
+                break;
+
+            case EstadoEnemigo.Persiguiendo:
+                if (ataque != null)
+                    ataque.enabled = false;
+
+                agente.isStopped = false;
+                agente.SetDestination(jugador.position);
+                break;
+
+            case EstadoEnemigo.Atacando:
+                agente.isStopped = true;
+                if (ataque != null)
+                    ataque.enabled = true;
+                break;
         }
 
-        if (detectado)
-        {
-            agente.SetDestination(jugador.position);
-        }
+        Debug.Log("Estado del enemigo: " + estadoActual, this);
     }
 }

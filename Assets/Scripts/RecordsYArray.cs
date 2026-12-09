@@ -1,12 +1,14 @@
+
 using UnityEngine;
 
 public class RecordsYArray : MonoBehaviour
 {
     // Cada fila es un record y cada columna guarda un dato.
-    // 0 = nombre, 1 = puntos, 2 = tiempo.
+    // 0 = puesto, 1 = nombre, 2 = puntos, 3 = tiempo.
     public string[,] records = new string[5, 4];
 
-    private const string claveInicializado = "RecordsInicializados";
+    // Clave nueva para inicializar los récords actualizados.
+    private const string claveInicializado = "RecordsInicializados_v2";
 
     void Awake()
     {
@@ -19,6 +21,7 @@ public class RecordsYArray : MonoBehaviour
         {
             CargarRecordsIniciales();
             GuardarRecords();
+
             PlayerPrefs.SetInt(claveInicializado, 1);
             PlayerPrefs.Save();
             return;
@@ -37,27 +40,27 @@ public class RecordsYArray : MonoBehaviour
     {
         records[0, 0] = "1";
         records[0, 1] = "THE BOSS";
-        records[0, 2] = "18500";
+        records[0, 2] = "6000";
         records[0, 3] = "04:38";
 
         records[1, 0] = "2";
         records[1, 1] = "SPECTRE";
-        records[1, 2] = "16200";
+        records[1, 2] = "5250";
         records[1, 3] = "05:12";
 
         records[2, 0] = "3";
         records[2, 1] = "BLACKWOLF";
-        records[2, 2] = "14300";
+        records[2, 2] = "4622";
         records[2, 3] = "06:05";
 
         records[3, 0] = "4";
         records[3, 1] = "PHANTOM";
-        records[3, 2] = "11900";
+        records[3, 2] = "3841";
         records[3, 3] = "07:21";
 
         records[4, 0] = "5";
         records[4, 1] = "RAVEN";
-        records[4, 2] = "9700";
+        records[4, 2] = "3130";
         records[4, 3] = "08:14";
     }
 

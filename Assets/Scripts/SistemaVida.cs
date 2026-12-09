@@ -11,6 +11,11 @@ public class SistemaVida : MonoBehaviour
     void Start()
     {
         vidaActual = vidaMaxima;
+
+        if (gestorJuego == null)
+        {
+            gestorJuego = FindFirstObjectByType<GestorJuego>();
+        }
     }
 
     public void RecibirDaño(float daño)
