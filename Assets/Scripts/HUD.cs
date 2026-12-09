@@ -1,7 +1,6 @@
-
 using UnityEngine;
 using TMPro;
-
+using System.Collections;
 
 public class HUD : MonoBehaviour
 {
@@ -15,6 +14,15 @@ public class HUD : MonoBehaviour
     public ControlArma arma;
     public GestorJuego gestor;
     public Temporizador temporizador;
+
+    private TextMeshProUGUI textoMensaje;
+
+    void Start()
+    {
+        CrearTextoMensaje();
+        MostrarMensaje("¡Buscá los 4 archivos!", 3f);
+    }
+
     void Update()
     {
         textoVida.text = "VIDA: " + vidaJugador.vidaActual;
@@ -24,7 +32,46 @@ public class HUD : MonoBehaviour
 
         int minutos = Mathf.FloorToInt(temporizador.tiempoRestante / 60);
         int segundos = Mathf.FloorToInt(temporizador.tiempoRestante % 60);
-
         textoTiempo.text = "TIEMPO: " + minutos.ToString("00") + ":" + segundos.ToString("00");
+    }
+
+    void CrearTextoMensaje()
+    {
+        Transform panelHUD = transform.Find("HUD");
+        if (panelHUD == null)
+            panelHUD = transform;
+
+        GameObject objeto = new GameObject("TextoMensaje");
+        objeto.transform.SetParent(panelHUD, false);
+
+        RectTransform rect = objeto.AddComponent<RectTransform>();
+        rect.anchorMin = new Vector2(0.5f, 0.5f);
+        rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = new Vector2(0f, 120f);
+        rect.sizeDelta = new Vector2(900f, 100f);
+
+        textoMensaje = objeto.AddComponent<TextMeshProUGUI>();
+        textoMensaje.font = textoVida.font;
+        textoMensaje.fontSize = 34f;
+        textoMensaje.alignment = TextAlignmentOptions.Center;
+        textoMensaje.color = Color.white;
+        textoMensaje.raycastTarget = false;
+        objeto.SetActive(false);
+    }
+
+    public void MostrarMensaje(string mensaje, float duracion)
+    {
+        StopAllCoroutines();
+        StartCoroutine(MensajeTemporal(mensaje, duracion));
+    }
+
+    IEnumerator MensajeTemporal(string mensaje, float duracion)
+    {
+        textoMensaje.text = mensaje;
+        textoMensaje.gameObject.SetActive(true);
+
+        yield return new WaitForSeconds(duracion);
+
+        textoMensaje.gameObject.SetActive(false);
     }
 }

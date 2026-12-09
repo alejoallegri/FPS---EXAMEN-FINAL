@@ -9,6 +9,7 @@ public class GestorJuego : MonoBehaviour
     public int archivosRecogidos = 0;
     public int disparosRealizados = 0;
     public int disparosAcertados = 0;
+    public string nombreOperador = "OPERADOR";
 
     public void SumarPuntos(int puntos) { puntuacion += puntos; }
 
@@ -26,6 +27,11 @@ public class GestorJuego : MonoBehaviour
     {
         if (archivosRecogidos >= 4) return;
         archivosRecogidos++;
+
+        HUD hud = FindFirstObjectByType<HUD>();
+        if (hud != null)
+            hud.MostrarMensaje("¡Archivo recogido!", 2f);
+
         Debug.Log("Archivos recogidos: " + archivosRecogidos + "/4");
     }
 

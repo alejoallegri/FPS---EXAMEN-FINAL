@@ -47,6 +47,17 @@ public class SistemaVida : MonoBehaviour
 
     void Morir()
     {
+        if (CompareTag("Enemigo"))
+        {
+            GeneradorDrops generador =
+                FindFirstObjectByType<GeneradorDrops>();
+
+            if (generador != null)
+            {
+                generador.GenerarDrop(transform.position);
+            }
+        }
+
         if (gestorJuego != null)
         {
             gestorJuego.ProcesarMuerte(gameObject);
