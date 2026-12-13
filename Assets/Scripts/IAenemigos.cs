@@ -24,6 +24,9 @@ public class IAEnemigo : MonoBehaviour
         ataque = GetComponent<AtaqueEnemigo>();
         animador = GetComponentInChildren<Animator>();
 
+        if (animador != null)
+            animador.SetInteger("Estado", 0);
+
         if (jugador == null)
         {
             GameObject objetoJugador = GameObject.FindGameObjectWithTag("Player");

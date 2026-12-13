@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 8482454642999606648}
   - component: {fileID: 4134513235743926260}
   m_Layer: 0
-  m_Name: EnemigoComun 1
+  m_Name: EnemigoComunRobot
   m_TagString: Enemigo
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

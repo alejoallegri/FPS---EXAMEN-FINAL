@@ -70,6 +70,8 @@ public class SistemaVida : MonoBehaviour
                 GetComponent<IAEnemigo>().enabled = false;
                 GetComponent<AtaqueEnemigo>().enabled = false;
                 GetComponent<UnityEngine.AI.NavMeshAgent>().isStopped = true;
+                GetComponent<Collider>().enabled = false;
+
                 animador.SetInteger("Estado", 3);
                 Invoke(nameof(FinalizarMuerte), 2f);
                 return;
