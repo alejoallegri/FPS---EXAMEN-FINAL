@@ -8,7 +8,7 @@ public class IAEnemigo : MonoBehaviour
 
     private NavMeshAgent agente;
     private AtaqueEnemigo ataque;
-
+    private Animator animador;
     private enum EstadoEnemigo
     {
         Esperando,
@@ -22,6 +22,7 @@ public class IAEnemigo : MonoBehaviour
     {
         agente = GetComponent<NavMeshAgent>();
         ataque = GetComponent<AtaqueEnemigo>();
+        animador = GetComponentInChildren<Animator>();
 
         if (jugador == null)
         {
@@ -87,6 +88,10 @@ public class IAEnemigo : MonoBehaviour
             return;
 
         estadoActual = nuevoEstado;
+        if (animador != null)
+        {
+            animador.SetInteger("Estado", (int)estadoActual);
+        }
 
         switch (estadoActual)
         {

@@ -8,9 +8,12 @@ public class SistemaVida : MonoBehaviour
 
     public GestorJuego gestorJuego;
 
+    private Animator animador;
+
     void Start()
     {
         vidaActual = vidaMaxima;
+        animador = GetComponentInChildren<Animator>();
 
         if (gestorJuego == null)
         {
@@ -61,8 +64,26 @@ public class SistemaVida : MonoBehaviour
             {
                 generador.GenerarDrop(transform.position);
             }
+
+            if (animador != null)
+            {
+                GetComponent<IAEnemigo>().enabled = false;
+                GetComponent<AtaqueEnemigo>().enabled = false;
+                GetComponent<UnityEngine.AI.NavMeshAgent>().isStopped = true;
+                animador.SetInteger("Estado", 3);
+                Invoke(nameof(FinalizarMuerte), 2f);
+                return;
+            }
         }
 
+        if (gestorJuego != null)
+        {
+            gestorJuego.ProcesarMuerte(gameObject);
+        }
+    }
+
+    void FinalizarMuerte()
+    {
         if (gestorJuego != null)
         {
             gestorJuego.ProcesarMuerte(gameObject);
