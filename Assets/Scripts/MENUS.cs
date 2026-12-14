@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -19,6 +20,12 @@ public class ControlMenu : MonoBehaviour
 
     public Temporizador temporizador;
 
+    [Header("Sonidos de resultado")]
+    public AudioClip sonidoVictoria;
+    public AudioClip sonidoDerrota;
+    [Range(0f, 1f)]
+    public float volumenSonidos = 1f;
+
     private RecordsYArray records;
     private TMP_InputField campoNombre;
     private TextMeshProUGUI textoAviso;
@@ -30,8 +37,7 @@ public class ControlMenu : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        if (records == null)
-            records = GetComponent<RecordsYArray>();
+        records = GetComponent<RecordsYArray>();
 
         if (records == null)
             records = gameObject.AddComponent<RecordsYArray>();
@@ -46,7 +52,6 @@ public class ControlMenu : MonoBehaviour
         panelResultados.SetActive(false);
         hud.SetActive(false);
 
-        // Permite que REINTENTAR reinicie directamente la misión.
         if (PlayerPrefs.GetInt("ReintentarDirecto", 0) == 1)
         {
             PlayerPrefs.SetInt("ReintentarDirecto", 0);
@@ -88,6 +93,7 @@ public class ControlMenu : MonoBehaviour
         for (int i = 0; i < 5; i++)
         {
             float y = 0 - i * 48;
+
             CrearTexto(panelMenu.transform, records.records[i, 0], 20, new Vector2(-540, y), new Vector2(150, 35), TextAlignmentOptions.Center, Color.white);
             CrearTexto(panelMenu.transform, records.records[i, 1], 20, new Vector2(-220, y), new Vector2(300, 35), TextAlignmentOptions.Center, Color.white);
             CrearTexto(panelMenu.transform, records.records[i, 2], 20, new Vector2(180, y), new Vector2(180, 35), TextAlignmentOptions.Center, Color.white);
@@ -168,12 +174,6 @@ public class ControlMenu : MonoBehaviour
         return campo;
     }
 
-    // Sobrecarga para crear un texto con alineación izquierda.
-    TextMeshProUGUI CrearTexto(Transform padre, string contenido, float tamaño, Vector2 posicion, Vector2 dimensiones, Color color, TextAlignmentOptions alineacion)
-    {
-        return CrearTexto(padre, contenido, tamaño, posicion, dimensiones, alineacion, color);
-    }
-
     void CrearBoton(Transform padre, string etiqueta, Vector2 posicion, UnityEngine.Events.UnityAction accion)
     {
         GameObject objeto = new GameObject("Boton" + etiqueta);
@@ -192,7 +192,7 @@ public class ControlMenu : MonoBehaviour
         boton.targetGraphic = imagen;
         boton.onClick.AddListener(accion);
 
-        TextMeshProUGUI texto = CrearTexto(objeto.transform, etiqueta, 24, Vector2.zero, new Vector2(250, 60), TextAlignmentOptions.Center, Color.white);
+        CrearTexto(objeto.transform, etiqueta, 24, Vector2.zero, new Vector2(250, 60), TextAlignmentOptions.Center, Color.white);
     }
 
     void ConectarBotonesDeResultados()
@@ -203,26 +203,32 @@ public class ControlMenu : MonoBehaviour
         if (botonReintentar != null)
         {
             Button boton = botonReintentar.GetComponent<Button>();
+
             if (boton != null)
             {
                 boton.onClick.RemoveAllListeners();
                 boton.onClick.AddListener(ReiniciarPartida);
 
                 TextMeshProUGUI etiqueta = botonReintentar.GetComponentInChildren<TextMeshProUGUI>();
-                if (etiqueta != null) etiqueta.text = "REINTENTAR";
+
+                if (etiqueta != null)
+                    etiqueta.text = "REINTENTAR";
             }
         }
 
         if (botonMenu != null)
         {
             Button boton = botonMenu.GetComponent<Button>();
+
             if (boton != null)
             {
                 boton.onClick.RemoveAllListeners();
                 boton.onClick.AddListener(VolverAlMenu);
 
                 TextMeshProUGUI etiqueta = botonMenu.GetComponentInChildren<TextMeshProUGUI>();
-                if (etiqueta != null) etiqueta.text = "MENÚ PRINCIPAL";
+
+                if (etiqueta != null)
+                    etiqueta.text = "MENÚ PRINCIPAL";
             }
         }
     }
@@ -254,12 +260,26 @@ public class ControlMenu : MonoBehaviour
 
     public void MostrarVictoria()
     {
+        ReproducirSonido(sonidoVictoria);
         MostrarResultados("MISIÓN CUMPLIDA");
     }
 
     public void MostrarDerrota()
     {
+        ReproducirSonido(sonidoDerrota);
         MostrarResultados("MISIÓN FALLIDA");
+    }
+
+    void ReproducirSonido(AudioClip sonido)
+    {
+        if (sonido == null)
+            return;
+
+        Vector3 posicion = Camera.main != null
+            ? Camera.main.transform.position
+            : transform.position;
+
+        AudioSource.PlayClipAtPoint(sonido, posicion, volumenSonidos);
     }
 
     void MostrarResultados(string resultado)
@@ -269,7 +289,9 @@ public class ControlMenu : MonoBehaviour
         panelResultados.SetActive(true);
 
         textoResultado.text = resultado;
-        textoResultado.color = resultado == "MISIÓN CUMPLIDA" ? new Color(0.2f, 0.85f, 0.4f) : new Color(0.95f, 0.2f, 0.2f);
+        textoResultado.color = resultado == "MISIÓN CUMPLIDA"
+            ? new Color(0.2f, 0.85f, 0.4f)
+            : new Color(0.95f, 0.2f, 0.2f);
 
         textoEnemigos.text = "ENEMIGOS ELIMINADOS: " + gestor.enemigosEliminados;
         textoArchivos.text = "ARCHIVOS RECUPERADOS: " + gestor.archivosRecogidos + "/4";

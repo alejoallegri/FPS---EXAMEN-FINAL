@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7357452963773178037}
   - component: {fileID: 1726599879946284781}
   - component: {fileID: 5811437617980231888}
+  - component: {fileID: -2639373193188275344}
   m_Layer: 0
   m_Name: Botiquin
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 1469666992992877560}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.39, y: 1, z: 0}
+  m_LocalPosition: {x: 3, y: 1, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -128,6 +129,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Coleccionable
   tipo: 2
   cantidad: 25
+  sonidoArchivo: {fileID: 0}
+  sonidoMunicion: {fileID: 0}
+  sonidoBotiquin: {fileID: 8300000, guid: 4863f569b1fa49b4c868dec42ed7aa9f, type: 3}
+  volumenSonidos: 1
   animarObjeto: 0
   velocidadRotacion: 90
   alturaFlotacion: 0.25
@@ -135,6 +140,21 @@ MonoBehaviour:
   esGeneradorDrops: 0
   plantillaBotiquin: {fileID: 0}
   plantillaMunicion: {fileID: 0}
+--- !u!114 &-2639373193188275344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1469666992992877560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c785287310122ff4c98bbc3eee804f5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlotacionRotacion
+  velocidadRotacion: 90
+  alturaFlotacion: 0.25
+  velocidadFlotacion: 2
 --- !u!1001 &866510961179794525
 PrefabInstance:
   m_ObjectHideFlags: 0

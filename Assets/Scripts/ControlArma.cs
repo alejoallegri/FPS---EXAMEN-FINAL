@@ -12,6 +12,7 @@ public class ControlArma : MonoBehaviour
     public Light linterna;
     public LineRenderer rayoVisual;
     public ParticleSystem destelloDisparo;
+    public AudioSource sonidoDisparo;
 
     private float tiempoActual = 0f;
     private GestorJuego gestor;
@@ -54,6 +55,9 @@ public class ControlArma : MonoBehaviour
 
         if (destelloDisparo != null)
             destelloDisparo.Play();
+
+        if (sonidoDisparo != null)
+            sonidoDisparo.Play();
 
         municion--;
 

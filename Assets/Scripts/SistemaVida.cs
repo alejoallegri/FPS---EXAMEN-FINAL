@@ -10,6 +10,15 @@ public class SistemaVida : MonoBehaviour
 
     private Animator animador;
 
+    [Header("Efectos de muerte")]
+    public GameObject particulasMuerte;
+
+    [Header("Sonido de muerte")]
+    public AudioClip sonidoMuerte;
+
+    [Range(0f, 1f)]
+    public float volumenMuerte = 1f;
+
     void Start()
     {
         vidaActual = vidaMaxima;
@@ -57,6 +66,34 @@ public class SistemaVida : MonoBehaviour
     {
         if (CompareTag("Enemigo"))
         {
+            // Generar chispas
+            if (particulasMuerte != null)
+            {
+                GameObject efecto = Instantiate(
+                    particulasMuerte,
+                    transform.position,
+                    Quaternion.identity
+                );
+
+                ParticleSystem particulas =
+                    efecto.GetComponentInChildren<ParticleSystem>();
+
+                if (particulas != null)
+                {
+                    particulas.Play();
+                }
+            }
+
+            // Reproducir sonido de muerte
+            if (sonidoMuerte != null)
+            {
+                AudioSource.PlayClipAtPoint(
+                    sonidoMuerte,
+                    transform.position,
+                    volumenMuerte
+                );
+            }
+
             GeneradorDrops generador =
                 FindFirstObjectByType<GeneradorDrops>();
 

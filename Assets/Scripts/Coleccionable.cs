@@ -15,6 +15,13 @@ public class Coleccionable : MonoBehaviour
 
     public int cantidad = 25;
 
+    [Header("Sonidos de recogida")]
+    public AudioClip sonidoArchivo;
+    public AudioClip sonidoMunicion;
+    public AudioClip sonidoBotiquin;
+    [Range(0f, 1f)]
+    public float volumenSonidos = 1f;
+
     [Header("Animacion")]
     public bool animarObjeto = false;
     public float velocidadRotacion = 90f;
@@ -58,6 +65,7 @@ public class Coleccionable : MonoBehaviour
             return;
 
         bool aplicado = false;
+        AudioClip sonidoRecogida = null;
 
         switch (tipo)
         {
@@ -70,6 +78,7 @@ public class Coleccionable : MonoBehaviour
                 {
                     gestor.RecogerArchivo();
                     aplicado = true;
+                    sonidoRecogida = sonidoArchivo;
                 }
 
                 break;
@@ -83,6 +92,7 @@ public class Coleccionable : MonoBehaviour
                 {
                     arma.AgregarMunicion(cantidad);
                     aplicado = true;
+                    sonidoRecogida = sonidoMunicion;
                 }
 
                 break;
@@ -96,6 +106,7 @@ public class Coleccionable : MonoBehaviour
                 {
                     vida.RecibirCuracion(cantidad);
                     aplicado = true;
+                    sonidoRecogida = sonidoBotiquin;
                 }
 
                 break;
@@ -104,6 +115,16 @@ public class Coleccionable : MonoBehaviour
         if (aplicado)
         {
             recogido = true;
+
+            if (sonidoRecogida != null)
+            {
+                AudioSource.PlayClipAtPoint(
+                    sonidoRecogida,
+                    transform.position,
+                    volumenSonidos
+                );
+            }
+
             Destroy(gameObject);
         }
     }

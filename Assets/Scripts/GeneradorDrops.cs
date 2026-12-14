@@ -8,19 +8,18 @@ public class GeneradorDrops : MonoBehaviour
 
     public void GenerarDrop(Vector3 posicion)
     {
-        int resultado = Random.Range(0, 4);
+        // Tres resultados equiprobables.
+        int resultado = Random.Range(0, 3);
 
-        // 0 = nada
-        // 1 = botiquin
-        // 2 = municion
-        // 3 = ambos
+        // 0 = nada.
+        // 1 = botiquin.
+        // 2 = municion.
 
-        if (resultado == 1 || resultado == 3)
+        if (resultado == 1)
         {
             CrearDrop(plantillaBotiquin, posicion);
         }
-
-        if (resultado == 2 || resultado == 3)
+        else if (resultado == 2)
         {
             CrearDrop(plantillaMunicion, posicion);
         }

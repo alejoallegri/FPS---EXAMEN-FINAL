@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5681555080909063646}
   - component: {fileID: 1049782079205080317}
   - component: {fileID: 4307309938919315778}
+  - component: {fileID: 3928720624847239904}
   m_Layer: 0
   m_Name: Municion
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 8324848324574447745}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.37, y: 1, z: 0}
+  m_LocalPosition: {x: 3, y: 1, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -128,6 +129,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Coleccionable
   tipo: 1
   cantidad: 25
+  sonidoArchivo: {fileID: 0}
+  sonidoMunicion: {fileID: 8300000, guid: a2a74923258b40e43aecd278cb16834b, type: 3}
+  sonidoBotiquin: {fileID: 0}
+  volumenSonidos: 1
   animarObjeto: 0
   velocidadRotacion: 90
   alturaFlotacion: 0.25
@@ -135,6 +140,21 @@ MonoBehaviour:
   esGeneradorDrops: 0
   plantillaBotiquin: {fileID: 0}
   plantillaMunicion: {fileID: 0}
+--- !u!114 &3928720624847239904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8324848324574447745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c785287310122ff4c98bbc3eee804f5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlotacionRotacion
+  velocidadRotacion: 90
+  alturaFlotacion: 0.25
+  velocidadFlotacion: 2
 --- !u!1001 &6604640882589464384
 PrefabInstance:
   m_ObjectHideFlags: 0
